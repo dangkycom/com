@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký cơm</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, Roboto, "Segoe UI", sans-serif; background: #f6f7fb; color: #1f2937; }
+  .wrap { max-width: 440px; margin: 0 auto; padding: 24px 18px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #6b7280; margin-bottom: 20px; font-size: 15px; }
+  .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .hello { font-size: 18px; margin-bottom: 6px; }
+  .hello b { color: #2563eb; }
+  .change { background: none; border: 0; color: #6b7280; text-decoration: underline; font-size: 14px; padding: 0; }
+  .btns { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+  .big { border: 0; border-radius: 14px; padding: 22px; font-size: 22px; font-weight: 700; color: #fff; }
+  .yes { background: #16a34a; } .no { background: #dc2626; }
+  .big.sel { outline: 4px solid #fbbf24; }
+  .big:disabled { opacity: .5; }
+  select, input { width: 100%; font-size: 17px; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; margin-top: 8px; }
+  .ok { background: #2563eb; color: #fff; border: 0; border-radius: 10px; padding: 14px; font-size: 17px; width: 100%; margin-top: 14px; font-weight: 600; }
+  .msg { margin-top: 16px; font-size: 16px; text-align: center; min-height: 22px; }
+  .msg.err { color: #dc2626; } .msg.good { color: #16a34a; font-weight: 600; }
+  .meta { margin-top: 14px; text-align: center; color: #6b7280; font-size: 14px; }
+  .hide { display: none; }
+  .done { text-align: center; padding: 28px 20px; }
+  .done .icon { font-size: 64px; line-height: 1; }
+  .done h2 { margin: 12px 0 6px; font-size: 24px; }
+  .done.yesC h2 { color: #16a34a; } .done.noC h2 { color: #6b7280; }
+  .done p { margin: 4px 0; font-size: 17px; }
+  .done .again { margin-top: 18px; background: #fff; color: #2563eb; border: 1px solid #2563eb; border-radius: 10px; padding: 12px 18px; font-size: 16px; }
+  .hint { color: #6b7280; font-size: 13px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Đăng ký cơm</h1>
+  <div class="sub" id="sub">Đang tải…</div>
+
+  <!-- Bước chọn tên (chỉ lần đầu) -->
+  <div class="card hide" id="pickBox">
+    <div>Nhập <b>đầy đủ họ và tên</b> của bạn (chỉ hỏi lần đầu, máy sẽ nhớ)</div>
+    <input id="nameInp" list="nameList" autocomplete="name" placeholder="Ví dụ: Nguyễn Đức Anh">
+    <datalist id="nameList"></datalist>
+    <div class="hint">Phải đủ họ, tên đệm và tên để không trùng với người khác.</div>
+    <button class="ok" onclick="saveName()">Tiếp tục</button>
+  </div>
+
+  <!-- Bước bấm Có / Không -->
+  <div class="card hide" id="voteBox">
+    <div class="hello">Xin chào <b id="who"></b></div>
+    <button class="change" onclick="changeName()">Không phải tôi? Đổi tên</button>
+    <div class="btns">
+      <button class="big yes" id="bYes" onclick="vote('Có')">🍚 CÓ ĂN</button>
+      <button class="big no" id="bNo" onclick="vote('Không')">✋ KHÔNG ĂN</button>
+    </div>
+  </div>
+
+  <!-- Màn hình đăng ký thành công -->
+  <div class="card done hide" id="doneBox">
+    <div class="icon" id="doneIcon">✅</div>
+    <h2 id="doneTitle">Đăng ký thành công!</h2>
+    <p id="doneName"></p>
+    <p id="doneDate"></p>
+    <button class="again" id="doneAgain" onclick="backToVote()">Đổi lựa chọn</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+  <div class="meta" id="meta"></div>
+</div>
+
+<script>
+  // ==== DÁN LINK /exec CỦA BẠN VÀO ĐÂY ====
+  var API_URL = 'https://script.google.com/macros/s/AKfycbwlv-YoD-gTGRU7j7Tby_W5WhNu6Dtqf5XQgA6KbXMYHdWiwhL5gj1WUGTQgFYyqTNm/exec';
+
+  // Giả lập google.script.run bằng fetch để trang chạy ngoài Google (mở thẳng trong Zalo, không qua iframe)
+  function makeRunner(ok, bad) {
+    function call(api, params) {
+      var q = '?api=' + api + Object.keys(params).map(function (k) {
+        return '&' + k + '=' + encodeURIComponent(params[k] || '');
+      }).join('');
+      fetch(API_URL + q, { redirect: 'follow' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { j.ok ? ok && ok(j.data) : bad && bad(new Error(j.error)); })
+        .catch(function () { bad && bad(new Error('Không kết nối được, kiểm tra mạng rồi thử lại.')); });
+    }
+    return {
+      withSuccessHandler: function (f) { return makeRunner(f, bad); },
+      withFailureHandler: function (f) { return makeRunner(ok, f); },
+      getInit: function (name) { call('getInit', { name: name }); },
+      submit: function (name, choice) { call('submit', { name: name, choice: choice }); }
+    };
+  }
+  var google = { script: { run: makeRunner() } };
+</script>
+<script>
+  var KEY = 'dangkycom_name';
+  var state = {};
+
+  function $(id) { return document.getElementById(id); }
+  function getName() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function setName(n) { try { localStorage.setItem(KEY, n); } catch (e) {} }
+  function show(id, on) { $(id).classList.toggle('hide', !on); }
+  function say(text, cls) { var m = $('msg'); m.textContent = text; m.className = 'msg ' + (cls || ''); }
+
+  function load() {
+    google.script.run.withSuccessHandler(render).withFailureHandler(fail).getInit(getName());
+  }
+
+  function render(d) {
+    state = d;
+    $('title').textContent = d.title;
+    $('sub').textContent = 'Hôm nay ' + d.today + (d.cutoff ? ' · chốt lúc ' + d.cutoff : '');
+    $('meta').textContent = 'Đã có ' + d.countToday + ' người đăng ký ăn hôm nay';
+
+    var name = getName();
+    if (!name) return showPicker();
+
+    $('who').textContent = name;
+    show('pickBox', false); show('voteBox', true);
+    mark(d.myChoice);
+    $('bYes').disabled = $('bNo').disabled = d.locked;
+    if (d.locked) say('Đã quá giờ chốt' + (d.myChoice ? '. Bạn đã chọn: ' + d.myChoice + ' ăn' : '. Bạn chưa đăng ký hôm nay'), 'err');
+    else if (d.myChoice) { say(''); return showDone(d.myChoice, name); }
+    else say('');
+  }
+
+  function normName(n) {
+    return String(n || '').trim().replace(/\s+/g, ' ').toLowerCase().split(' ')
+      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+  }
+
+  function showPicker() {
+    var dl = $('nameList'); dl.innerHTML = '';
+    (state.names || []).forEach(function (n) {
+      var o = document.createElement('option'); o.value = n; dl.appendChild(o);
+    });
+    $('nameInp').value = '';
+    show('voteBox', false); show('doneBox', false); show('pickBox', true);
+    say('');
+  }
+
+  function saveName() {
+    var v = normName($('nameInp').value);
+    if (v.split(' ').length < 3) return say('Vui lòng nhập đầy đủ HỌ và TÊN (ví dụ: Nguyễn Đức Anh).', 'err');
+    setName(v);
+    say('Đang tải…'); load();
+  }
+
+  function changeName() { try { localStorage.removeItem(KEY); } catch (e) {} showPicker(); }
+
+  function mark(choice) {
+    $('bYes').classList.toggle('sel', choice === 'Có');
+    $('bNo').classList.toggle('sel', choice === 'Không');
+  }
+
+  function vote(choice) {
+    $('bYes').disabled = $('bNo').disabled = true;
+    say('Đang gửi…');
+    google.script.run
+      .withSuccessHandler(function (r) {
+        $('bYes').disabled = $('bNo').disabled = false;
+        mark(r.choice);
+        state.myChoice = r.choice;
+        showDone(r.choice, r.name, true);
+        say('');
+        $('meta').textContent = 'Đã có ' + r.countToday + ' người đăng ký ăn hôm nay';
+      })
+      .withFailureHandler(function (e) {
+        $('bYes').disabled = $('bNo').disabled = false;
+        if (e && /HỌ và TÊN/.test(e.message)) changeName();
+        fail(e);
+      })
+      .submit(getName(), choice);
+  }
+
+  function showDone(choice, name, justNow) {
+    var yes = choice === 'Có';
+    var t = new Date();
+    var hm = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+    $('doneBox').className = 'card done ' + (yes ? 'yesC' : 'noC');
+    $('doneIcon').textContent = yes ? '✅' : '👌';
+    $('doneTitle').textContent = yes ? 'Đăng ký cơm thành công!' : 'Đã ghi nhận: KHÔNG ăn';
+    $('doneName').innerHTML = '<b></b>';
+    $('doneName').firstChild.textContent = name || getName();
+    $('doneDate').textContent = 'Ngày ' + state.today + (justNow ? ' · lúc ' + hm : '');
+    show('doneAgain', !state.locked);
+    show('voteBox', false); show('pickBox', false);
+  }
+
+  function backToVote() {
+    show('doneBox', false); show('voteBox', true);
+    say(state.myChoice ? 'Bạn đang chọn: ' + state.myChoice + ' ăn. Bấm để đổi.' : '', 'good');
+  }
+
+  function fail(e) { say((e && e.message) || 'Có lỗi, thử lại nhé.', 'err'); }
+
+  load();
+</script>
+</body>
+</html>
