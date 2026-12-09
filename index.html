@@ -112,8 +112,8 @@
   function render(d) {
     state = d;
     $('title').textContent = d.title;
-    $('sub').textContent = 'Hôm nay ' + d.today + (d.cutoff ? ' · chốt lúc ' + d.cutoff : '');
-    $('meta').textContent = 'Đã có ' + d.countToday + ' người đăng ký ăn hôm nay';
+    $('sub').textContent = d.subtitle || ('Hôm nay ' + d.today + (d.cutoff ? ' · chốt lúc ' + d.cutoff : ''));
+    $('meta').textContent = 'Đã có ' + d.countToday + ' người đăng ký ăn ngày này';
 
     var name = getName();
     if (!name) return showPicker();
@@ -122,7 +122,7 @@
     show('pickBox', false); show('voteBox', true);
     mark(d.myChoice);
     $('bYes').disabled = $('bNo').disabled = d.locked;
-    if (d.locked) say('Đã quá giờ chốt' + (d.myChoice ? '. Bạn đã chọn: ' + d.myChoice + ' ăn' : '. Bạn chưa đăng ký hôm nay'), 'err');
+    if (d.locked) say('Đã quá giờ chốt' + (d.myChoice ? '. Bạn đã chọn: ' + d.myChoice + ' ăn' : '. Bạn chưa đăng ký'), 'err');
     else if (d.myChoice) { say(''); return showDone(d.myChoice, name); }
     else say('');
   }
@@ -164,9 +164,10 @@
         $('bYes').disabled = $('bNo').disabled = false;
         mark(r.choice);
         state.myChoice = r.choice;
+        if (r.day) state.today = r.day;
         showDone(r.choice, r.name, true);
         say('');
-        $('meta').textContent = 'Đã có ' + r.countToday + ' người đăng ký ăn hôm nay';
+        $('meta').textContent = 'Đã có ' + r.countToday + ' người đăng ký ăn ngày này';
       })
       .withFailureHandler(function (e) {
         $('bYes').disabled = $('bNo').disabled = false;
@@ -185,7 +186,7 @@
     $('doneTitle').textContent = yes ? 'Đăng ký cơm thành công!' : 'Đã ghi nhận: KHÔNG ăn';
     $('doneName').innerHTML = '<b></b>';
     $('doneName').firstChild.textContent = name || getName();
-    $('doneDate').textContent = 'Ngày ' + state.today + (justNow ? ' · lúc ' + hm : '');
+    $('doneDate').textContent = 'Ăn trưa ' + state.today + (justNow ? ' · bấm lúc ' + hm : '');
     show('doneAgain', !state.locked);
     show('voteBox', false); show('pickBox', false);
   }
