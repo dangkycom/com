@@ -1,67 +1,127 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đăng ký cơm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đăng ký bữa trưa · Eco Signature</title>
+<meta name="theme-color" content="#1c1613">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, Roboto, "Segoe UI", sans-serif; background: #f6f7fb; color: #1f2937; }
-  .wrap { max-width: 440px; margin: 0 auto; padding: 24px 18px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .sub { color: #6b7280; margin-bottom: 20px; font-size: 15px; }
-  .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-  .hello { font-size: 18px; margin-bottom: 6px; }
-  .hello b { color: #2563eb; }
-  .change { background: none; border: 0; color: #6b7280; text-decoration: underline; font-size: 14px; padding: 0; }
-  .btns { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
-  .big { border: 0; border-radius: 14px; padding: 22px; font-size: 22px; font-weight: 700; color: #fff; }
-  .yes { background: #16a34a; } .no { background: #dc2626; }
-  .big.sel { outline: 4px solid #fbbf24; }
-  .big:disabled { opacity: .5; }
-  select, input { width: 100%; font-size: 17px; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; margin-top: 8px; }
-  .ok { background: #2563eb; color: #fff; border: 0; border-radius: 10px; padding: 14px; font-size: 17px; width: 100%; margin-top: 14px; font-weight: 600; }
-  .msg { margin-top: 16px; font-size: 16px; text-align: center; min-height: 22px; }
-  .msg.err { color: #dc2626; } .msg.good { color: #16a34a; font-weight: 600; }
-  .meta { margin-top: 14px; text-align: center; color: #6b7280; font-size: 14px; }
-  .hide { display: none; }
-  .done { text-align: center; padding: 28px 20px; }
-  .done .icon { font-size: 64px; line-height: 1; }
-  .done h2 { margin: 12px 0 6px; font-size: 24px; }
-  .done.yesC h2 { color: #16a34a; } .done.noC h2 { color: #6b7280; }
-  .done p { margin: 4px 0; font-size: 17px; }
-  .done .again { margin-top: 18px; background: #fff; color: #2563eb; border: 1px solid #2563eb; border-radius: 10px; padding: 12px 18px; font-size: 16px; }
-  .hint { color: #6b7280; font-size: 13px; margin-top: 6px; }
+  :root {
+    --espresso:#1c1613; --espresso2:#2a211d; --gold:#c9a96a; --gold-hi:#e6cf9c; --gold-lo:#9c7a3c;
+    --ivory:#fbf8f2; --ink:#231b17; --mute:#8b7d74; --line:#e9e0d1;
+    --serif:"Cormorant Garamond", "Times New Roman", serif; --sans:"Be Vietnam Pro", -apple-system, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--espresso);
+    background-image:
+      radial-gradient(120% 60% at 50% -10%, rgba(201,169,106,.22), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(201,169,106,.045) 0 1px, transparent 1px 22px);
+    min-height: 100vh; font-variant-numeric: lining-nums; display: flex; flex-direction: column; justify-content: center; }
+  .hero, .wrap { width: 100%; }
+
+  .hero { text-align: center; padding: 38px 24px 30px; color: #f3ead9; }
+  .logo { width: 190px; max-width: 60%; height: auto; display: block; margin: 0 auto 26px; opacity: .96; }
+  .eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px auto; color: var(--gold); }
+  .rule::before, .rule::after { content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .rule::after { transform: scaleX(-1); }
+  .rule span { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid var(--gold); }
+  .day { font-family: var(--serif); font-size: 38px; line-height: 1.15; font-weight: 600; color: #fff; letter-spacing: .3px; }
+  .day em { display: block; font-style: italic; font-weight: 500; font-size: 20px; color: var(--gold-hi); margin-bottom: 2px; }
+  .sub { margin-top: 12px; font-size: 13px; color: rgba(243,234,217,.72); font-weight: 300; letter-spacing: .3px; }
+  .sub b { color: var(--gold-hi); font-weight: 500; }
+
+  .wrap { max-width: 440px; margin: 0 auto; padding: 0 18px 34px; }
+  .card { background: var(--ivory); border-radius: 22px; padding: 28px 24px 26px; position: relative;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(201,169,106,.35); animation: rise .5s cubic-bezier(.2,.8,.2,1); }
+  .card::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(201,169,106,.35); border-radius: 16px; pointer-events: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .label { font-family: var(--serif); font-size: 26px; font-weight: 600; text-align: center; }
+  .hint { color: var(--mute); font-size: 13px; margin-top: 6px; text-align: center; font-weight: 300; }
+  input { width: 100%; font: 500 17px var(--sans); padding: 15px 16px; margin-top: 20px; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; outline: none; transition: border .2s, box-shadow .2s; }
+  input::placeholder { color: #b9ada3; font-weight: 300; }
+  input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(201,169,106,.18); }
+
+  .hello { text-align: center; color: var(--mute); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+  .hello b { display: block; font-family: var(--serif); font-size: 30px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 600; margin-top: 4px; }
+  .change { display: block; margin: 8px auto 0; background: none; border: 0; color: var(--gold-lo); font: 400 13px var(--sans); cursor: pointer; border-bottom: 1px solid rgba(156,122,60,.4); padding: 0 0 1px; }
+
+  .btns { display: grid; gap: 12px; margin-top: 24px; }
+  .big, .ok { position: relative; overflow: hidden; width: 100%; border-radius: 14px; cursor: pointer; font-family: var(--sans);
+    transition: transform .12s ease, box-shadow .25s ease, opacity .2s; }
+  .big { padding: 20px 18px; font-size: 16px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; }
+  .big small { display: block; font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: .2px; font-size: 15px; font-weight: 500; margin-top: 3px; opacity: .8; }
+  .yes, .ok { border: 0; color: var(--espresso); background: linear-gradient(135deg, var(--gold-hi) 0%, var(--gold) 45%, var(--gold-lo) 100%);
+    box-shadow: 0 12px 24px -10px rgba(156,122,60,.7), inset 0 1px 0 rgba(255,255,255,.5); }
+  .yes::after, .ok::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite; }
+  @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .no { background: transparent; color: var(--ink); border: 1px solid #d9ccb6; }
+  .big:active, .ok:active { transform: scale(.985); }
+  .big.sel { box-shadow: 0 0 0 2px var(--ivory), 0 0 0 4px var(--gold); }
+  .big:disabled { opacity: .4; cursor: not-allowed; }
+  .big:disabled::after { display: none; }
+  .ok { padding: 16px; margin-top: 16px; font-size: 14px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; }
+
+  .done { text-align: center; padding: 36px 24px 30px; }
+  .seal { width: 92px; height: 92px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 30% 25%, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
+    box-shadow: 0 14px 30px -10px rgba(156,122,60,.8), inset 0 0 0 4px rgba(255,255,255,.35); animation: pop .6s cubic-bezier(.2,1.4,.4,1); }
+  .done.noC .seal { background: #efe8dc; box-shadow: inset 0 0 0 1px #d9ccb6; }
+  .seal svg { width: 40px; height: 40px; stroke: var(--espresso); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .5s .35s ease forwards; }
+  .done.noC .seal svg { stroke: var(--mute); }
+  @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .done h2 { font-family: var(--serif); font-size: 30px; font-weight: 600; margin: 20px 0 4px; }
+  .done .eyebrow { color: var(--gold-lo); }
+  .done p { margin: 6px 0 0; color: var(--mute); font-size: 14px; font-weight: 300; }
+  .done p b { display: block; font-family: var(--serif); font-size: 24px; color: var(--ink); font-weight: 600; }
+  .again { margin-top: 22px; background: none; border: 1px solid #d9ccb6; color: var(--ink); border-radius: 999px; padding: 10px 22px;
+    font: 500 12px var(--sans); letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
+
+  .msg { margin-top: 16px; font-size: 13.5px; text-align: center; min-height: 18px; color: #f3ead9; }
+  .msg.err { color: #f2b8a8; } .msg.good { color: var(--gold-hi); }
+  .meta { margin-top: 6px; text-align: center; color: rgba(243,234,217,.6); font-size: 12.5px; letter-spacing: .4px; font-weight: 300; }
+  .meta b { color: var(--gold-hi); font-weight: 500; }
+  .foot { text-align: center; margin-top: 26px; font-family: var(--serif); font-style: italic; color: rgba(201,169,106,.6); font-size: 14px; }
+  .hide { display: none !important; }
 </style>
 </head>
 <body>
+<div class="hero">
+  <img class="logo" id="logo" src="logo.png" alt="Eco Signature" onerror="this.style.display='none'">
+  <div class="eyebrow" id="title">Đăng ký bữa trưa</div>
+  <div class="rule"><span></span></div>
+  <div class="day" id="dayBig"><em>Đang tải</em>…</div>
+  <div class="sub" id="sub"></div>
+</div>
 <div class="wrap">
-  <h1 id="title">Đăng ký cơm</h1>
-  <div class="sub" id="sub">Đang tải…</div>
-
-  <!-- Bước chọn tên (chỉ lần đầu) -->
   <div class="card hide" id="pickBox">
-    <div>Nhập <b>đầy đủ họ và tên</b> của bạn (chỉ hỏi lần đầu, máy sẽ nhớ)</div>
+    <div class="label">Xin chào quý anh chị</div>
+    <div class="hint">Vui lòng nhập đầy đủ họ và tên. Chỉ hỏi một lần duy nhất.</div>
     <input id="nameInp" list="nameList" autocomplete="name" placeholder="Ví dụ: Nguyễn Đức Anh">
     <datalist id="nameList"></datalist>
-    <div class="hint">Phải đủ họ, tên đệm và tên để không trùng với người khác.</div>
     <button class="ok" onclick="saveName()">Tiếp tục</button>
   </div>
 
-  <!-- Bước bấm Có / Không -->
   <div class="card hide" id="voteBox">
-    <div class="hello">Xin chào <b id="who"></b></div>
+    <div class="hello">Xin chào<b id="who"></b></div>
     <button class="change" onclick="changeName()">Không phải tôi? Đổi tên</button>
     <div class="btns">
-      <button class="big yes" id="bYes" onclick="vote('Có')">🍚 CÓ ĂN</button>
-      <button class="big no" id="bNo" onclick="vote('Không')">✋ KHÔNG ĂN</button>
+      <button class="big yes" id="bYes" onclick="vote('Có')">Có, tôi sẽ ăn<small>Đặt một suất cho tôi</small></button>
+      <button class="big no" id="bNo" onclick="vote('Không')">Không ăn<small>Tôi tự túc bữa này</small></button>
     </div>
   </div>
 
-  <!-- Màn hình đăng ký thành công -->
   <div class="card done hide" id="doneBox">
-    <div class="icon" id="doneIcon">✅</div>
-    <h2 id="doneTitle">Đăng ký thành công!</h2>
+    <div class="seal" id="doneIcon"></div>
+    <h2 id="doneTitle">Đã ghi nhận</h2>
     <p id="doneName"></p>
     <p id="doneDate"></p>
     <button class="again" id="doneAgain" onclick="backToVote()">Đổi lựa chọn</button>
@@ -69,6 +129,7 @@
 
   <div class="msg" id="msg"></div>
   <div class="meta" id="meta"></div>
+  <div class="foot">The Touch of Premium Living</div>
 </div>
 
 <script>
@@ -111,9 +172,8 @@
 
   function render(d) {
     state = d;
-    $('title').textContent = d.title;
-    $('sub').textContent = d.subtitle || ('Hôm nay ' + d.today + (d.cutoff ? ' · chốt lúc ' + d.cutoff : ''));
-    $('meta').textContent = 'Đã có ' + d.countToday + ' người đăng ký ăn ngày này';
+    renderHead(d);
+    $('meta').innerHTML = d.locked ? '' : 'Đã có <b>' + d.countToday + '</b> suất được đăng ký';
 
     var name = getName();
     if (!name) return showPicker();
@@ -122,9 +182,23 @@
     show('pickBox', false); show('voteBox', true);
     mark(d.myChoice);
     $('bYes').disabled = $('bNo').disabled = d.locked;
-    if (d.locked) say('Đang khoá đăng ký, bạn quay lại sau giờ mở nhé.', 'err');
+    if (d.locked) say('Hiện chưa mở đăng ký. Bạn quay lại sau giờ mở nhé.', 'err');
     else if (d.myChoice) { say(''); return showDone(d.myChoice, name); }
     else say('');
+  }
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function renderHead(d) {
+    var parts = String(d.today || '').split(', ');           // "Thứ 5, 10/12/2026"
+    if (d.locked) {
+      $('dayBig').innerHTML = '<em>Đã chốt sổ</em>Hẹn gặp lại';
+      $('sub').innerHTML = esc((d.subtitle || '').replace(/^🔒\s*Đang khoá đăng ký\.\s*/, '')).replace(/(\d{1,2}:\d{2}.*)$/, '<b>$1</b>');
+      return;
+    }
+    $('dayBig').innerHTML = '<em>' + esc(parts[0] || '') + '</em>' + esc((parts[1] || '').replace(/\//g, ' · '));
+    var dl = String(d.subtitle || '').split(' · ')[1] || '';
+    $('sub').innerHTML = dl ? 'Hạn chót <b>' + esc(dl.replace(/^hạn chót\s*/i, '')) + '</b>' : '';
   }
 
   function normName(n) {
@@ -182,11 +256,12 @@
     var t = new Date();
     var hm = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
     $('doneBox').className = 'card done ' + (yes ? 'yesC' : 'noC');
-    $('doneIcon').textContent = yes ? '✅' : '👌';
-    $('doneTitle').textContent = yes ? 'Đăng ký cơm thành công!' : 'Đã ghi nhận: KHÔNG ăn';
+    $('doneIcon').innerHTML = yes ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+                                  : '<svg viewBox="0 0 24 24"><path d="M7 12h10"/></svg>';
+    $('doneTitle').textContent = yes ? 'Đăng ký thành công' : 'Đã ghi nhận: không ăn';
     $('doneName').innerHTML = '<b></b>';
     $('doneName').firstChild.textContent = name || getName();
-    $('doneDate').textContent = 'Ăn trưa ' + state.today + (justNow ? ' · bấm lúc ' + hm : '');
+    $('doneDate').textContent = 'Bữa trưa ' + state.today + (justNow ? ' · ghi nhận lúc ' + hm : '');
     show('doneAgain', !state.locked);
     show('voteBox', false); show('pickBox', false);
   }
